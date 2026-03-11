@@ -76,11 +76,11 @@ static void test_updateDestinationSelectionList_doesNotDependOnRouterAllocation(
 }
 #endif
 
-void setup()
+extern "C" void setup()
 {
     UNITY_BEGIN();
     RUN_TEST(test_updateDestinationSelectionList_doesNotDependOnRouterAllocation);
     exit(UNITY_END());
 }
 
-void loop() {}
+extern "C" void loop() {}
