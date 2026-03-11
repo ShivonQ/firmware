@@ -729,7 +729,7 @@ void Screen::setOn(bool on, FrameCallback einkScreensaver)
 
 void Screen::forceDisplay(bool forceUiUpdate)
 {
-    // Nasty hack to force epaper updates for 'key' frames.  FIXME, cleanup.
+    // E-ink path: force an explicit refresh on key UI transitions so frame updates are not deferred.
 #ifdef USE_EINK
     // If requested, make sure queued commands are run, and UI has rendered a new frame
     if (forceUiUpdate) {
@@ -1803,7 +1803,6 @@ int Screen::handleInputEvent(const InputEvent *event)
                 } else if (this->ui->getUiState()->currentFrame == framesetInfo.positions.nodelist_nodes ||
                            this->ui->getUiState()->currentFrame == framesetInfo.positions.nodelist_location ||
                            this->ui->getUiState()->currentFrame == framesetInfo.positions.nodelist_lastheard ||
-                           this->ui->getUiState()->currentFrame == framesetInfo.positions.nodelist_hopsignal ||
                            this->ui->getUiState()->currentFrame == framesetInfo.positions.nodelist_distance ||
                            this->ui->getUiState()->currentFrame == framesetInfo.positions.nodelist_hopsignal ||
                            this->ui->getUiState()->currentFrame == framesetInfo.positions.nodelist_bearings) {

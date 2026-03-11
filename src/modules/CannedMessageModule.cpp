@@ -342,10 +342,6 @@ void CannedMessageModule::updateDestinationSelectionList()
         }
     }
 
-    meshtastic_MeshPacket *p = allocDataPacket();
-    p->pki_encrypted = true;
-    p->channel = 0;
-
     // Populate active channels
     std::vector<String> seenChannels;
     seenChannels.reserve(channels.getNumChannels());
@@ -496,7 +492,6 @@ bool CannedMessageModule::handleTabSwitch(const InputEvent *event)
 
     destIndex = 0;
     scrollIndex = 0;
-    // RESTORE THIS!
     if (runState == CANNED_MESSAGE_RUN_STATE_DESTINATION_SELECTION)
         updateDestinationSelectionList();
 
@@ -620,9 +615,6 @@ int CannedMessageModule::handleDestinationSelectionInput(const InputEvent *event
         returnToCannedList = false;
         searchQuery = "";
 
-        // UIFrameEvent e;
-        // e.action = UIFrameEvent::Action::REGENERATE_FRAMESET;
-        // notifyObservers(&e);
         screen->forceDisplay(true);
         return 1;
     }
